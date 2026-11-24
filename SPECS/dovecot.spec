@@ -5,7 +5,7 @@ Name: dovecot
 Epoch: 1
 Version: 2.3.16
 %global prever %{nil}
-Release: 3%{?dist}
+Release: 3.1%{?dist}
 #dovecot itself is MIT, a few sources are PD, pigeonhole is LGPLv2
 License: MIT and LGPLv2
 Group: System Environment/Daemons
@@ -49,6 +49,22 @@ Patch16: dovecot-2.3.16-keeplzma.patch
 
 # from upstream, for <= 2.3.19.1, rhbz#2106232
 Patch17: dovecot-2.3.19.1-7bad6a24.patch
+# CVE-2025-59032
+Patch18: dovecot-2.3.16-CVE-2025-59032.patch
+# CVE-2026-73208
+Patch19: dovecot-2.3.16-CVE-2026-73208_p1.patch
+# CVE-2026-73208
+Patch20: dovecot-2.3.16-CVE-2026-73208_p2.patch
+# CVE-2026-73208
+Patch21: dovecot-2.3.16-CVE-2026-73208_p3.patch
+# CVE-2026-73208
+Patch22: dovecot-2.3.16-CVE-2026-73208_p4.patch
+# CVE-2026-33263
+Patch23: dovecot-2.3.16-CVE-2026-33263.patch
+# CVE-2026-40018
+Patch24: dovecot-2.3.16-CVE-2026-40018.patch
+# CVE-2026-42391
+Patch25: dovecot-2.3.16-CVE-2026-42391.patch
 
 Source15: prestartscript
 
@@ -157,6 +173,14 @@ This package provides the development files for dovecot.
 %patch15 -p1 -b .ftbfsbigend
 %patch16 -p1 -b .keeplzma
 %patch17 -p1 -b .7bad6a24
+%patch18 -p1 -b .CVE-2025-59032
+%patch19 -p1 -b .CVE-2026-73208
+%patch20 -p1 -b .CVE-2026-73208
+%patch21 -p1 -b .CVE-2026-73208
+%patch22 -p1 -b .CVE-2026-73208
+%patch23 -p1 -b .CVE-2026-33263
+%patch24 -p1 -b .CVE-2026-40018
+%patch25 -p1 -b .CVE-2026-42391
 pushd dovecot-2*3-pigeonhole-%{pigeonholever}
 
 popd
@@ -520,6 +544,16 @@ make check
 %{_libdir}/%{name}/dict/libdriver_pgsql.so
 
 %changelog
+* Wed Nov 18 2026 pmp <packager@ciq.com> - 1:2.3.16-3.1
+- Fix CVE-2025-59032
+- Fix CVE-2026-73208
+- Fix CVE-2026-73208
+- Fix CVE-2026-73208
+- Fix CVE-2026-73208
+- Fix CVE-2026-33263
+- Fix CVE-2026-40018
+- Fix CVE-2026-42391
+
 * Tue Jul 19 2022 Michal Hlavinka <mhlavink@redhat.com> - 1:2.3.16-3
 - fix possible privilege escalation when similar master and non-master passdbs are used (#2106231)
 

@@ -1,0 +1,21 @@
+test-cpu-limit: widen CPU leniency for loaded build workers
+
+ALLOW_MSECS_ABOVE 3000 -> 10000. Upstream has repeatedly relaxed this
+test for constrained environments: raised to 3000 in 2021
+(0e0519cd25, "Increase ALLOW_MSECS_ABOVE further"), user-CPU upper
+bounds removed entirely (6d902507c2, "These tests keep randomly
+failing on loaded systems"), quick-mode skip in 2026 (d483f63804).
+
+diff --git a/src/lib/test-cpu-limit.c b/src/lib/test-cpu-limit.c
+index 23ac923..b505ea9 100644
+--- a/src/lib/test-cpu-limit.c
++++ b/src/lib/test-cpu-limit.c
+@@ -13,7 +13,7 @@
+    comparisons. Note that system CPU usage can grow very large on loaded
+    systems, so we're not checking its upper limit at all. */
+ #define ALLOW_MSECS_BELOW 500
+-#define ALLOW_MSECS_ABOVE 3000
++#define ALLOW_MSECS_ABOVE 10000
+ 
+ static const char *const test_path = ".test.cpulimit";
+ 

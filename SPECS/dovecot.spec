@@ -6,7 +6,7 @@ Name: dovecot
 Epoch: 1
 Version: 2.3.16
 %global prever %{nil}
-Release: 8.2%{?dist}
+Release: 8.3%{?dist}
 #dovecot itself is MIT, a few sources are PD, pigeonhole is LGPLv2
 License: MIT and LGPLv2
 
@@ -82,6 +82,8 @@ Patch35: dovecot-2.3.16-CVE-2026-27852p4of5.patch
 Patch36: dovecot-2.3.16-CVE-2026-27852p5of5.patch
 # CVE-2026-42007
 Patch37: dovecot-2.3.16-CVE-2026-42007.patch
+# CVE-2025-59032 - verbatim from gitlab.com: https://gitlab.com/ctrl-iq/linux/rocky/lts/src/dovecot/-/raw/lts86-8/SOURCES/dovecot-2.3.16-CVE-2025-59032.patch
+Patch38: dovecot-2.3.16-CVE-2025-59032.patch
 
 BuildRequires: gcc, gcc-c++, openssl-devel, pam-devel, zlib-devel, bzip2-devel, libcap-devel
 BuildRequires: libtool, autoconf, automake, pkgconfig
@@ -194,6 +196,7 @@ This package provides the development files for dovecot.
 %patch35 -p1 -b .CVE-2026-27852
 %patch36 -p1 -b .CVE-2026-27852
 %patch37 -p1 -b .CVE-2026-42007
+%patch38 -p1 -b .CVE-2025-59032
 cp run-test-valgrind.supp dovecot-2.3-pigeonhole-%{pigeonholever}/
 # valgrind would fail with shell wrapper
 echo "testsuite" >dovecot-2.3-pigeonhole-%{pigeonholever}/run-test-valgrind.exclude
@@ -531,6 +534,9 @@ make check
 %{_libdir}/%{name}/dict/libdriver_pgsql.so
 
 %changelog
+* Tue Dec 15 2026 pmp <packager@ciq.com> - 1:2.3.16-8.3
+- Fix CVE-2025-59032
+
 * Mon Nov 16 2026 pmp <packager@ciq.com> - 1:2.3.16-8.2
 - Fix CVE-2026-27857
 - Fix CVE-2026-42006
